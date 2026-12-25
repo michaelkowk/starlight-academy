@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Fredoka', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', rounded, sans-serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+
+  /* Soft Eye-Care Default Tokens (Low-glare warm parchment + muted pastel blush) */
+  --theme-primary: #d88ca3;
+  --theme-primary-dark: #ba6f86;
+  --theme-secondary: #dfc07c;
+  --theme-secondary-dark: #c09c55;
+  --theme-accent: #7ab0c9;
+  --theme-accent-dark: #578ea8;
+  --theme-bg: #f4f1e8;
+  --theme-surface-soft: #eee9dd;
+  --theme-card: #fbf9f4;
+  --theme-border: #e4d9cf;
+  --theme-ink: #433a42;
+  --theme-ink-soft: #756b73;
+
+  /* Physics-based easing (Modern Web Guidance) */
+  --spring-easing: linear(
+    0, 0.016 0.5%, 0.06 1%, 0.226 2%, 1.116 5.4%, 1.375 6.6%,
+    1.527 7.7%, 1.565 8.2%, 1.585 8.8%, 1.559 9.8%, 1.458 10.9%,
+    0.937 14.3%, 0.784 15.5%, 0.693 16.6%, 0.657 17.7%, 0.729 19.8%,
+    1.042 23.3%, 1.182 25.6%, 1.201 26.7%, 1.156 28.8%, 0.925 33.4%,
+    0.882 35.6%, 0.907 37.7%, 1.045 42.4%, 1.069 44.5%, 0.979 50.9%,
+    0.966 55.3%, 1.024 62.3%, 0.986 71.2%, 1.008 79.9%, 0.995 88.9%, 1
+  );
+  --bounce-easing: linear(
+    0, 0.214 14.7%, 0.386 23.7%, 0.598 31.9%, 0.999 44.7%,
+    0.807 52.6%, 0.762 56%, 0.747 59.4%, 0.758 62.4%, 0.793 65.6%,
+    0.999 77.4%, 0.961 81.2%, 0.949 84.8%, 0.956 88%, 0.993 95.5%, 1
+  );
+  --target-size: 44px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 48px;
+  }
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--theme-bg);
+  color: var(--theme-ink);
+  scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: var(--theme-bg);
+  color: var(--theme-ink);
+  overflow-wrap: break-word;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Optional Extra Warm Eye-Shield Overlay (low blue-light reading mode) */
+body.warm-eye-shield::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: rgba(255, 214, 153, 0.14);
+  mix-blend-mode: multiply;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+:where(button, [role="button"], select, input:not([type="checkbox"], [type="radio"])) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  touch-action: manipulation;
+}
+
+/* Native <dialog> modal styling & scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-inline-size: min(94vw, 520px);
+  max-block-size: min(90dvh, 760px);
+  overflow: visible;
+}
+
+dialog::backdrop {
+  background: rgba(54, 46, 52, 0.44);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Soft Eye-Care 3D Tactile Buttons — guaranteed centered icon & text alignment */
+.duo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  line-height: 1.2;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  border-radius: 1.15rem;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 0 0 var(--btn-shadow, #d5ccc3);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, filter 0.15s ease;
+}
+
+.duo-btn > svg {
+  flex-shrink: 0;
+}
+
+.duo-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.duo-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--btn-shadow, #d5ccc3);
+}
+
+.duo-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.duo-btn-primary {
+  background: linear-gradient(180deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
+  color: #fffdf9;
+  --btn-shadow: color-mix(in srgb, var(--theme-primary-dark) 82%, #3a2b30);
+}
+
+.duo-btn-gold {
+  background: linear-gradient(180deg, #eed694 0%, #dab35e 100%);
+  color: #543e12;
+  --btn-shadow: #b58d3e;
+}
+
+.duo-btn-diamond {
+  background: linear-gradient(180deg, #88c5e8 0%, #5ca1cc 100%);
+  color: #ffffff;
+  --btn-shadow: #3d7da6;
+}
+
+.duo-btn-mint {
+  background: linear-gradient(180deg, #7ec896 0%, #5ea978 100%);
+  color: #fffdf9;
+  --btn-shadow: #45825a;
+}
+
+.duo-btn-sky {
+  background: linear-gradient(180deg, #86bdd6 0%, #639eb9 100%);
+  color: #fffdf9;
+  --btn-shadow: #497c94;
+}
+
+.duo-btn-soft {
+  background: var(--theme-card);
+  color: var(--theme-ink);
+  border-color: var(--theme-border);
+  --btn-shadow: var(--theme-border);
+}
+
+.duo-card {
+  background: var(--theme-card);
+  border: 2px solid var(--theme-border);
+  border-radius: 1.5rem;
+  box-shadow: 0 5px 0 0 color-mix(in srgb, var(--theme-border) 75%, transparent);
+}
+
+/* Soft storybook animations (compositor-friendly, respecting reduced motion) */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes pop-spring {
+  0% { transform: scale(0.82); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake-gentle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  40% { transform: translateX(6px) rotate(1deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes pulse-halo {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--theme-primary) 42%, transparent); }
+  50% { box-shadow: 0 0 0 12px rgba(216, 140, 163, 0); }
+}
+
+@keyframes gacha-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-10deg) scale(1.05); }
+  40% { transform: rotate(10deg) scale(1.06); }
+  60% { transform: rotate(-8deg) scale(1.05); }
+  80% { transform: rotate(6deg) scale(1.03); }
+}
+
+.anim-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float-gentle 3.6s ease-in-out infinite;
+  }
+}
+
+.anim-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pop-spring 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-timing-function: var(--spring-easing);
+  }
+}
+
+.anim-shake {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shake-gentle 0.4s ease-in-out;
+  }
+}
+
+.anim-pulse-halo {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse-halo 2.4s ease-in-out infinite;
+  }
+}
+
+.anim-gacha-wobble {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gacha-wobble 0.6s ease-in-out infinite;
+  }
+}
+
+/* Soft Eye-Care Picture-Book Paper Wash (Zero Glare) */
+.dreamy-bg {
+  background-color: var(--theme-bg);
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(226, 184, 198, 0.16) 0, transparent 38%),
+    radial-gradient(circle at 85% 14%, rgba(215, 224, 196, 0.22) 0, transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(235, 219, 185, 0.18) 0, transparent 42%);
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--theme-primary) 35%, transparent);
+  border-radius: 999px;
+}
